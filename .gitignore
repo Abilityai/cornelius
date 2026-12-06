@@ -35,6 +35,7 @@ settings.local.json
 !.trinity/setup.sh
 !.trinity/bootstrap.sh
 !.trinity/persistent-processes.allow
+!.trinity/pre-check
 !.trinity/brain-orb/
 .trinity/brain-orb/state.json
 .trinity/brain-orb/voice-postprocess.json
@@ -241,6 +242,14 @@ resources/agent-visualization/data.json
 # Raw voice session transcripts (JSONL exhaust; processed into
 # Brain/00-Inbox/Voice Conversations/ by the voice-transcripts skill)
 resources/agent-visualization/voice/conversations/
+
+# Synced reference scopes (resources/reference-sync) are HOST-LOCAL: a copy of
+# an external system made with one person's credential stays on the agent's
+# own volume and is never pushed by git sync. The sync refuses to run unless
+# its scope folder is ignored here. Add a line per extra scope_folder you set.
+/Brain/Confluence/
+# Sync state, status and locks (rebuilt by a full pass).
+resources/reference-sync/data/
 
 # Reference-scope data folders (external facts: employees, clients, contracts).
 # This is a fully PRIVATE agent on a private remote, so reference data is

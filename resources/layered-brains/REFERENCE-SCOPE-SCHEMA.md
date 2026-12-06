@@ -102,6 +102,8 @@ Cornelius is a **fully private agent on a private remote**, so PII/corporate dat
 
 The mechanism is still available if a *future* scope must be host-local (e.g. a third-party's data you've agreed not to sync): add `Brain/<Scope>/` to `.gitignore` and it behaves like the FAISS/pkl stores — local to one host, rebuilt per host, never pushed. That is the opt-in exception, not the default.
 
+**Synced scopes are host-local by default.** A scope filled by `resources/reference-sync` (the `Confluence` family) is a copy of another system made with one person's credential: it is gitignored (`/Brain/Confluence/`), rebuilt per host by the sync, and the sync refuses to write while its folder is not ignored or anything under it is tracked (`local_only: true`). It also only holds pages without view restrictions on the page or any ancestor, re-checked nightly. See `resources/reference-sync/README.md`.
+
 ---
 
 ## Adding a new reference scope (the general capability)

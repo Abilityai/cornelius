@@ -1,0 +1,165 @@
+{
+ "_comment": "Synthetic Confluence Cloud site used by tests/test_reference_sync.py. Shapes follow the REST v2 and v1 responses (PageBulk, BlogPostBulk, SpaceBulk, Ancestor, Label, ContentRestriction). No real data.",
+ "cloud_id": "11111111-2222-3333-4444-555555555555",
+ "site": "https://example.atlassian.net",
+ "spaces": [
+  {
+   "id": "100",
+   "key": "ENG",
+   "name": "Engineering",
+   "type": "global",
+   "status": "current"
+  },
+  {
+   "id": "200",
+   "key": "OPS",
+   "name": "Operations",
+   "type": "global",
+   "status": "current"
+  },
+  {
+   "id": "300",
+   "key": "PERS",
+   "name": "Someone",
+   "type": "personal",
+   "status": "current"
+  }
+ ],
+ "folders": [
+  {
+   "id": "900",
+   "space": "100",
+   "parent": "1",
+   "restricted": "group"
+  }
+ ],
+ "pages": [
+  {
+   "id": "1",
+   "space": "100",
+   "parent": null,
+   "title": "Engineering Home",
+   "version": 3,
+   "modified": "2026-11-01T10:00:00.000Z",
+   "body": "<p>Welcome to <strong>Engineering</strong>.</p>"
+  },
+  {
+   "id": "2",
+   "space": "100",
+   "parent": "1",
+   "title": "Runbooks",
+   "version": 1,
+   "modified": "2026-11-02T10:00:00.000Z",
+   "body": "<h2>Index</h2><ul><li>Restart the API</li></ul>"
+  },
+  {
+   "id": "3",
+   "space": "100",
+   "parent": "2",
+   "title": "Restart the API",
+   "version": 5,
+   "modified": "2026-11-20T09:30:00.000Z",
+   "labels": [
+    "runbook"
+   ],
+   "body": "<p>Use the service account.</p><ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">bash</ac:parameter><ac:plain-text-body><![CDATA[export DB_PASSWORD=Hunter2Hunter2\npsql postgres://svc:pa55w0rd@db.example.com/app]]></ac:plain-text-body></ac:structured-macro><table><tbody><tr><th>Field</th><th>Value</th></tr><tr><td>Admin password</td><td>Sup3rS3cret</td></tr></tbody></table><p>Reset your password in the portal.</p>"
+  },
+  {
+   "id": "4",
+   "space": "100",
+   "parent": "2",
+   "title": "Secret Ops",
+   "version": 2,
+   "modified": "2026-11-05T10:00:00.000Z",
+   "restricted": "user",
+   "body": "<p>restricted body PAGE4-MARKER</p>"
+  },
+  {
+   "id": "5",
+   "space": "100",
+   "parent": "4",
+   "title": "Child of restricted",
+   "version": 1,
+   "modified": "2026-11-06T10:00:00.000Z",
+   "body": "<p>inherits PAGE5-MARKER</p>"
+  },
+  {
+   "id": "6",
+   "space": "100",
+   "parent": "1",
+   "title": "Team Notes",
+   "version": 1,
+   "modified": "2026-11-07T10:00:00.000Z",
+   "labels": [
+    "no-ai"
+   ],
+   "body": "<p>PAGE6-MARKER</p>"
+  },
+  {
+   "id": "7",
+   "space": "100",
+   "parent": "900",
+   "parentType": "folder",
+   "title": "In a restricted folder",
+   "version": 1,
+   "modified": "2026-11-08T10:00:00.000Z",
+   "body": "<p>PAGE7-MARKER</p>"
+  },
+  {
+   "id": "8",
+   "space": "100",
+   "parent": "1",
+   "title": "Design Doc",
+   "version": 4,
+   "modified": "2026-11-09T10:00:00.000Z",
+   "body": "<p>Architecture notes PAGE8-MARKER.</p>"
+  },
+  {
+   "id": "12",
+   "space": "100",
+   "parent": "1",
+   "title": "Odd restriction",
+   "version": 1,
+   "modified": "2026-11-10T10:00:00.000Z",
+   "restricted": "bad-shape",
+   "body": "<p>PAGE12-MARKER</p>"
+  },
+  {
+   "id": "10",
+   "space": "200",
+   "parent": null,
+   "title": "Ops Home",
+   "version": 1,
+   "modified": "2026-11-11T10:00:00.000Z",
+   "body": "<p>Ops.</p>"
+  },
+  {
+   "id": "11",
+   "space": "200",
+   "parent": "10",
+   "title": "On-call",
+   "version": 2,
+   "modified": "2026-11-12T10:00:00.000Z",
+   "body": "<p>Pager rota.</p>"
+  },
+  {
+   "id": "30",
+   "space": "300",
+   "parent": null,
+   "title": "My page",
+   "version": 1,
+   "modified": "2026-11-12T10:00:00.000Z",
+   "body": "<p>personal PAGE30-MARKER</p>"
+  }
+ ],
+ "blogposts": [
+  {
+   "id": "50",
+   "space": "100",
+   "title": "Release notes",
+   "version": 1,
+   "modified": "2026-11-15T10:00:00.000Z",
+   "body": "<p>Shipped v2. Bearer abcdefghijklmnopqrstuvwxyz0123</p>"
+  }
+ ]
+}
