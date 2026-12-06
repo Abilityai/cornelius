@@ -152,6 +152,16 @@ SCOPE_REGISTRY = [
     # Mount with BRAIN_READ_SCOPE=core,Thinkers.
     # See resources/layered-brains/THINKERS-SCOPE-SCHEMA.md.
     ScopeDef("Thinkers",           SCOPE_KIND_REFERENCE, False, ("thinkers", "minds")),
+    # --- reference scope FAMILY: CONFLUENCE (a synced external wiki) -----------
+    # Written ONLY by resources/reference-sync (deterministic, no model calls): one
+    # note per page or blog post, Confluence/<SPACE>/<id>-<slug>.md, each child
+    # space folder its own mountable sub-scope (core,Confluence/ENG). Notes carry
+    # source_url / page_id / version / as_of so an answer can cite the page and
+    # say how fresh the copy is. HOST-LOCAL: gitignored and never synced, because
+    # the copy is made with one person's credential (REFERENCE-SCOPE-SCHEMA.md,
+    # "The privacy gate"). Hand edits are overwritten by the next sync.
+    # See resources/reference-sync/README.md.
+    ScopeDef("Confluence",         SCOPE_KIND_REFERENCE, False, ("confluence", "wiki"), family=True),
 ]
 
 
@@ -294,7 +304,7 @@ def resolve_read_scope(raw=None) -> frozenset:
 # honour the toggles; the contract lives in .claude/skills/scope-mount/SKILL.md.
 ROLE_MOUNTS = {
     "@reasoning": "core,Books,document-insights",
-    "@lookup":    "core,Books,document-insights,company",   # a lookup answers about records too
+    "@lookup":    "core,Books,document-insights,company,confluence",   # a lookup answers about records too
 }
 # Committed (not in data/) so the switch travels with git to every runtime.
 SCOPE_TOGGLES_PATH = Path(os.environ.get("SCOPE_TOGGLES_PATH", PROJECT_DIR / "scope_toggles.json"))

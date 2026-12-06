@@ -1,0 +1,23 @@
+#!/bin/bash
+# Trinity scheduler pre-check (docs: user-docs/automation/scheduling.md, "Pre-Check Hook").
+# Trinity runs this before every cron tick of this agent and uses what it prints
+# as the run's message; empty output records a skipped run at zero cost.
+#
+# Only schedules whose message starts with /reference-sync are gated: they fire
+# only when the reference-sync source has work (a page changed, a backfill or a
+# reconcile is due). With no source configured, or no credential, they are
+# skipped - the feature stays dormant without disabling the schedule.
+# Every other schedule runs its own message unchanged.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ -z "${TRINITY_SCHEDULE_ID:-}" ]; then
+  exit 1    # a Trinity without schedule context: fail open, the schedule runs as configured
+fi
+case "${TRINITY_SCHEDULE_MESSAGE:-}" in
+  /reference-sync*)
+    # Trinity gives the hook 60 s; stop at 50 s so a slow API means "skip", not a fail-open run.
+    if command -v timeout >/dev/null 2>&1; then
+      exec timeout 50 "$ROOT/resources/reference-sync/run_refsync.sh" precheck
+    fi
+    exec "$ROOT/resources/reference-sync/run_refsync.sh" precheck ;;
+esac
+printf '%s\n' "$TRINITY_SCHEDULE_MESSAGE"

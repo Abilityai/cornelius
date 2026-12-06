@@ -1,0 +1,36 @@
+{
+  "_comment": "Copy to sources.json (same folder) and edit. Only list spaces every person with access to the site may read; personal spaces (~key) are refused. The credential comes from the agent's .env (CONFLUENCE_EMAIL, CONFLUENCE_API_TOKEN): a read-only scoped API token. See README.md.",
+  "sources": [
+    {
+      "name": "confluence",
+      "type": "confluence",
+      "enabled": true,
+      "site": "https://your-site.atlassian.net",
+      "scope_folder": "Confluence",
+      "local_only": true,
+      "spaces": [
+        {
+          "key": "ENG",
+          "roots": [
+            "123456"
+          ],
+          "include_blogposts": false
+        },
+        {
+          "key": "OPS",
+          "include_blogposts": true
+        }
+      ],
+      "exclude_labels": [
+        "no-ai",
+        "confidential"
+      ],
+      "reconcile_hours": 24,
+      "max_pages_per_run": 400,
+      "credentials": {
+        "email_env": "CONFLUENCE_EMAIL",
+        "token_env": "CONFLUENCE_API_TOKEN"
+      }
+    }
+  ]
+}

@@ -83,6 +83,21 @@ credentials:
     - VAULT_BASE_PATH
     - DOCUMENT_INSIGHTS_PATH
     - TRINITY_REMOTE_AGENT
+    - CONFLUENCE_EMAIL
+    - CONFLUENCE_API_TOKEN
+
+credential_setup:
+  - name: CONFLUENCE_EMAIL
+    title: Confluence account email
+    description: "Optional. The email of the Atlassian account that owns CONFLUENCE_API_TOKEN. Only needed when resources/reference-sync/sources.json lists a Confluence source."
+    required: false
+    secret: false
+  - name: CONFLUENCE_API_TOKEN
+    title: Confluence read-only API token
+    description: "Optional. A scoped API token limited to read:space:confluence, read:page:confluence, read:content.metadata:confluence and read:content-details:confluence. The sync copies only pages without view restrictions from the spaces you list."
+    required: false
+    secret: true
+    setup_url: https://id.atlassian.com/manage-profile/security/api-tokens
 
 # Sub-Agents
 sub_agents:
@@ -164,6 +179,8 @@ skills:
     description: "Analyze knowledge base structure and generate report"
   - name: refresh-index
     description: "Rebuild Local Brain Search FAISS index"
+  - name: reference-sync
+    description: "Sync configured external sources (Confluence) into host-local reference scopes - deterministic, permission-checked, masked"
   - name: update-changelog
     description: "Update the master CHANGELOG.md"
 
@@ -283,3 +300,45 @@ metrics:
       - value: "disabled"
         color: "gray"
         label: "Disabled"
+  - name: refsync_status
+    type: status
+    label: "Reference Sync"
+    description: "Outcome of the last reference-sync run (resources/reference-sync); the tile's time is the last sync"
+    cadence: 1d
+    dimensions: [source]
+    values:
+      - value: "ok"
+        color: "green"
+        label: "OK"
+      - value: "partial"
+        color: "yellow"
+        label: "Partial"
+      - value: "error"
+        color: "red"
+        label: "Error"
+      - value: "dormant"
+        color: "gray"
+        label: "Dormant"
+      - value: "busy"
+        color: "blue"
+        label: "Busy"
+  - name: refsync_pages_synced
+    type: gauge
+    label: "Pages Synced"
+    description: "Pages and blog posts the synced reference scopes hold"
+    unit: "pages"
+    cadence: 1d
+    dimensions: [source]
+  - name: refsync_skipped_restricted
+    type: gauge
+    label: "Skipped (Restricted)"
+    description: "In-scope pages not copied because the page or an ancestor has a view restriction"
+    unit: "pages"
+    cadence: 1d
+    dimensions: [source]
+  - name: refsync_masked_values
+    type: gauge
+    label: "Masked Secrets"
+    description: "Credential-like values masked in the synced copies"
+    cadence: 1d
+    dimensions: [source]

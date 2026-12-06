@@ -31,7 +31,7 @@ You are not collecting generic knowledge but hunting for the gems of original th
 
 **Problem-Solving Queries:** When the user asks for advice, help with a decision, or poses a problem (even without `/advise`), use the `/advise` skill to ground the response in KB insights.
 
-**Questions About Your Notes:** When a person asks what their notes, their brain or their documents say about something ("what do my notes say about X", "what do I have on X", "did I save anything about X") - even without `/recall` - answer with `/recall` (or `/quick-search` for a one-line lookup). Search everything they put in: their own notes, the books and documents they handed over (`Document Insights/`, `Books/`), and their records (`Company/`: people, organisations, decisions) - the `@lookup` mount (`BRAIN_READ_SCOPE=@lookup`). Say where each finding comes from: **your thinking** (their own notes), **read, not endorsed** (from a document or book they added), **record** (Company facts). Never answer such a question from a bare search: without `BRAIN_READ_SCOPE` a search reads only their own notes, so notes made from a document are invisible. If a search prints `... notes outside it were not searched`, search again at `@lookup` before saying anything - never fall back to grep, and never say "nothing" for notes you did not search.
+**Questions About Your Notes:** When a person asks what their notes, their brain or their documents say about something ("what do my notes say about X", "what do I have on X", "did I save anything about X") - even without `/recall` - answer with `/recall` (or `/quick-search` for a one-line lookup). Search everything they put in: their own notes, the books and documents they handed over (`Document Insights/`, `Books/`), their records (`Company/`: people, organisations, decisions) and any synced wiki copy (`Confluence/`, see Synced reference sources below) - the `@lookup` mount (`BRAIN_READ_SCOPE=@lookup`). Say where each finding comes from: **your thinking** (their own notes), **read, not endorsed** (from a document or book they added), **record** (Company facts). Never answer such a question from a bare search: without `BRAIN_READ_SCOPE` a search reads only their own notes, so notes made from a document are invisible. If a search prints `... notes outside it were not searched`, search again at `@lookup` before saying anything - never fall back to grep, and never say "nothing" for notes you did not search.
 
 **New User / Setup Detection:** When it's clear the user is new to Cornelius, asking how to get started, asking how to install or update plugins, or asking how to deploy the agent to Trinity - invoke `/start-here`. Trigger signals include: "how do I set this up", "what can you do", "how do I install", "how do I deploy", "what plugins are available", or any first-session uncertainty about capabilities.
 
@@ -651,6 +651,18 @@ Manual only (requires human judgment): `/auto-discovery`, `/detect-tensions`, `/
 
 ---
 
+## **[SYNCED REFERENCE SOURCES]**
+
+`resources/reference-sync` can keep a read-only copy of an external wiki (Confluence today) in a reference scope, `Brain/Confluence/<SPACE>/<id>-<slug>.md`. It is configured in `resources/reference-sync/sources.json` and run by the `/reference-sync` playbook on a schedule; no source configured means none of this applies.
+
+When an answer uses a note from that scope:
+- **Cite it.** Give the page title linked to its `source_url` and say how fresh the copy is: "(Confluence SPACE, copy as of <as_of>)". It is a **record**, never the person's own thinking.
+- **Check before quoting.** If you quote the page word for word, or the answer depends on the page being current (a runbook step, an owner, a setting), read the live text first with `resources/reference-sync/run_refsync.sh fetch <page_id>` and say you checked it ("checked live at <time>"). If it reports the page is restricted or gone, say so and do not use the copy.
+- **Stay inside the scope.** The copy holds only pages everyone with access to the listed spaces can read. Do not look up other pages with the sync credential or any other tool to fill a gap; say the scope does not cover it.
+- **Never edit or commit it.** The folder is gitignored and host-local; the next sync overwrites hand edits. Never crystallize, graduate or promote a synced page into an insight; an insight the person draws from it is theirs to capture.
+
+---
+
 ## **[FOLDER STRUCTURE]**
 
 ```
@@ -666,11 +678,13 @@ Brain/
 │   └── Changelogs/              # Session changelogs
 ├── AI Extracted Notes/          # AI-extracted insights from YOUR content
 ├── Document Insights/           # Insights from external documents
+├── Confluence/                  # Synced wiki copy (host-local, gitignored; only when configured)
 ├── CHANGELOG.md                 # Master changelog
 └── README.md                    # Vault overview
 
 resources/                       # Work in progress, tools, scripts
-└── local-brain-search/          # Local vector search system (FAISS)
+├── local-brain-search/          # Local vector search system (FAISS)
+└── reference-sync/              # Deterministic sync of external sources into reference scopes
 
 .claude/
 ├── agents/                      # Sub-agent definitions
